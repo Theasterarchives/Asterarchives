@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Aster Archives · Wedding Content Creation, Adelaide</title>
+<meta name="description" content="The Aster Archives is a wedding content creation business in Adelaide. Your day captured quietly and candidly, then delivered fast enough to relive while it still feels close.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --burgundy: #4C050C;
+    --near-black: #1A0905;
+    --steel: #B8CDD6;
+    --cream: #E3DFCE;
+    --calla: #FDFAF5;
+    --line: rgba(26,9,5,0.14);
+    --line-soft: rgba(26,9,5,0.08);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--calla);
+    color: var(--near-black);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 400; margin: 0; }
+  p { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+
+  .wordmark { font-family: 'Pinyon Script', cursive; }
+
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--burgundy);
+    font-weight: 400;
+  }
+
+  .rule {
+    width: 44px;
+    height: 1px;
+    background: var(--burgundy);
+    opacity: 0.5;
+  }
+
+  /* ---------- NAV ---------- */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 34px 56px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .nav-logo { font-size: 30px; letter-spacing: 0.02em; }
+  .nav-links { display: flex; gap: 40px; list-style: none; margin: 0; padding: 0; }
+  .nav-links a {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    position: relative;
+    padding-bottom: 4px;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 1px;
+    background: var(--burgundy);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-links a.cta {
+    border: 1px solid var(--near-black);
+    padding: 10px 22px;
+    text-transform: uppercase;
+  }
+  .nav-links a.cta::after { display: none; }
+  .nav-links a.cta:hover { background: var(--near-black); color: var(--calla); }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    min-height: 88vh;
+    align-items: stretch;
+  }
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 64px;
+    max-width: 640px;
+  }
+  .hero-copy .eyebrow { margin-bottom: 22px; }
+  .hero-copy .eyebrow-row { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+  .hero-copy h1 {
+    font-size: clamp(46px, 6vw, 84px);
+    line-height: 1.02;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .hero-copy h1 em { font-style: italic; color: var(--burgundy); }
+  .hero-copy .sub {
+    margin-top: 28px;
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--near-black);
+    opacity: 0.75;
+    max-width: 440px;
+  }
+  .hero-copy .actions { margin-top: 44px; display: flex; gap: 20px; align-items: center; }
+  .btn-solid, .btn-ghost {
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 15px 32px;
+    transition: all 0.25s ease;
+  }
+  .btn-solid { background: var(--near-black); color: var(--calla); }
+  .btn-solid:hover { background: var(--burgundy); }
+  .btn-ghost { border-bottom: 1px solid var(--near-black); padding: 15px 0; }
+  .btn-ghost:hover { border-color: var(--burgundy); color: var(--burgundy); }
+
+  .hero-photo { position: relative; overflow: hidden; background: var(--cream); }
+  .hero-photo .frame {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, #6b1620 0%, var(--burgundy) 45%, var(--near-black) 100%);
+  }
+  .hero-photo .caption {
+    position: absolute;
+    left: 28px; bottom: 28px;
+    color: var(--calla);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  /* ---------- SECTION SCAFFOLDING ---------- */
+  section { padding: 140px 56px; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  .center { text-align: center; max-width: 640px; margin: 0 auto 80px; }
+  .center .eyebrow-row { display: flex; justify-content: center; align-items: center; gap: 14px; margin-bottom: 20px; }
+  h2 { font-size: clamp(32px, 3.6vw, 46px); line-height: 1.15; }
+  h2 em { font-style: italic; color: var(--burgundy); }
+
+  /* ---------- ABOUT ---------- */
+  .about { border-top: 1px solid var(--line-soft); }
+  .about-inner {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 90px;
+    align-items: center;
+  }
+  .about-inner p {
+    font-size: 18px;
+    line-height: 1.85;
+    opacity: 0.8;
+  }
+  .about-inner p + p { margin-top: 22px; }
+  .about-sig {
+    margin-top: 34px;
+    font-family: 'Pinyon Script', cursive;
+    font-size: 32px;
+    color: var(--burgundy);
+  }
+
+  /* ---------- PACKAGES ---------- */
+  .packages { background: var(--cream); }
+  .pkg-list { border-top: 1px solid var(--line); }
+  .pkg-row {
+    display: grid;
+    grid-template-columns: 200px 1fr 220px;
+    gap: 40px;
+    align-items: start;
+    padding: 48px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .pkg-name { font-size: 30px; }
+  .pkg-hours { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.55; margin-top: 8px; }
+  .pkg-desc { font-size: 16px; line-height: 1.75; opacity: 0.75; max-width: 480px; }
+  .pkg-includes { list-style: none; margin: 16px 0 0; padding: 0; }
+  .pkg-includes li {
+    font-size: 14px;
+    opacity: 0.7;
+    padding-left: 16px;
+    position: relative;
+    margin-top: 8px;
+  }
+  .pkg-includes li::before {
+    content: '—';
+    position: absolute; left: 0; top: 0;
+    color: var(--burgundy);
+  }
+  .pkg-price { text-align: right; font-size: 15px; letter-spacing: 0.05em; }
+  .pkg-note { margin-top: 56px; text-align: center; font-size: 15px; opacity: 0.75; }
+  .pkg-note a { border-bottom: 1px solid var(--burgundy); color: var(--burgundy); }
+
+  /* ---------- CTA ---------- */
+  .cta {
+    background: var(--near-black);
+    color: var(--calla);
+    text-align: center;
+  }
+  .cta .eyebrow { color: var(--steel); }
+  .cta h2 { color: var(--calla); }
+  .cta p { margin-top: 22px; font-size: 17px; opacity: 0.7; max-width: 480px; margin-left: auto; margin-right: auto; }
+  .cta .actions { margin-top: 40px; }
+  .cta .btn-solid { background: var(--calla); color: var(--near-black); }
+  .cta .btn-solid:hover { background: var(--steel); }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    padding: 56px;
+    border-top: 1px solid var(--line-soft);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    opacity: 0.6;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 960px) {
+    nav { padding: 24px 24px; }
+    .nav-links { gap: 20px; }
+    .nav-links span.dash { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-photo { height: 56vw; order: -1; }
+    .hero-copy { padding: 56px 24px; max-width: none; }
+    section { padding: 90px 24px; }
+    .about-inner { grid-template-columns: 1fr; gap: 40px; }
+    .pkg-row { grid-template-columns: 1fr; gap: 14px; }
+    .pkg-price { text-align: left; }
+    footer { flex-direction: column; gap: 10px; text-align: center; }
+  }
+  @media (max-width: 600px) {
+    .nav-links a:not(.cta) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo wordmark" href="#top">The Aster Archives</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#enquire" class="cta">Enquire</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-copy">
+    <div class="eyebrow-row">
+      <div class="rule"></div>
+      <div class="eyebrow">Wedding Content Creation · Adelaide</div>
+    </div>
+    <h1>Captured <em>quietly</em>,<br>kept forever.</h1>
+    <p class="sub">Your wedding day, moved through quietly and candidly. No posing, no directing. Just your day, exactly as it happened, delivered while it still feels close.</p>
+    <div class="actions">
+      <a href="#enquire" class="btn-solid">Enquire now</a>
+      <a href="#packages" class="btn-ghost">See packages</a>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <div class="frame"></div>
+    <div class="caption">Adelaide &amp; beyond</div>
+  </div>
+</header>
+
+<section class="about" id="about">
+  <div class="wrap about-inner">
+    <div>
+      <div class="eyebrow-row">
+        <div class="rule"></div>
+        <div class="eyebrow">About</div>
+      </div>
+      <h2>A quieter way<br>to remember it.</h2>
+    </div>
+    <div>
+      <p>The Aster Archives is a wedding content creation business based in Adelaide. I move through your day quietly, capturing the candid and the in between, with no posing and no directing. Just your day, exactly as it happened.</p>
+      <p>Shot on iPhone for speed and discretion, edited fast, and delivered while the day still feels close enough to relive.</p>
+      <div class="about-sig">With love, Dajana</div>
+    </div>
+  </div>
+</section>
+
+<section class="packages" id="packages">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow-row">
+        <div class="rule"></div>
+        <div class="eyebrow">Packages</div>
+        <div class="rule"></div>
+      </div>
+      <h2>Which package <em>feels right?</em></h2>
+    </div>
+
+    <div class="pkg-list">
+      <div class="pkg-row">
+        <div>
+          <div class="pkg-name">The Moment</div>
+          <div class="pkg-hours">4 hours</div>
+        </div>
+        <div>
+          <p class="pkg-desc">For intimate moments or shorter celebrations, beautifully captured and ready to relive.</p>
+          <ul class="pkg-includes">
+            <li>Initial consultation to plan your day</li>
+            <li>Final consultation in the month of your wedding</li>
+            <li>All raw and candid footage within 48 hours</li>
+            <li>1 edited video</li>
+          </ul>
+        </div>
+        <div class="pkg-price">From $550</div>
+      </div>
+
+      <div class="pkg-row">
+        <div>
+          <div class="pkg-name">The Keepsake</div>
+          <div class="pkg-hours">6 hours</div>
+        </div>
+        <div>
+          <p class="pkg-desc">A collection of heartfelt moments, from the getting ready details to the first toasts and the dancing.</p>
+          <ul class="pkg-includes">
+            <li>Initial consultation to plan your day</li>
+            <li>Final consultation in the month of your wedding</li>
+            <li>All raw and candid footage within 48 hours</li>
+            <li>2 edited videos</li>
+          </ul>
+        </div>
+        <div class="pkg-price">From $850</div>
+      </div>
+
+      <div class="pkg-row">
+        <div>
+          <div class="pkg-name">The Archive</div>
+          <div class="pkg-hours">8 hours</div>
+        </div>
+        <div>
+          <p class="pkg-desc">The complete story of your day, from the very first moment to the very last.</p>
+          <ul class="pkg-includes">
+            <li>Initial consultation to plan your day</li>
+            <li>Final consultation in the month of your wedding</li>
+            <li>All raw and candid footage within 24 hours</li>
+            <li>3 edited videos</li>
+          </ul>
+        </div>
+        <div class="pkg-price">From $1,150</div>
+      </div>
+    </div>
+
+    <p class="pkg-note">Need something a little extra? Additional hours and edited videos can be added to any package. <a href="#enquire">Get in touch</a> and we can discuss what would best suit your day.</p>
+  </div>
+</section>
+
+<section class="cta" id="enquire">
+  <div class="wrap">
+    <div class="eyebrow-row" style="justify-content:center;">
+      <div class="rule" style="background: var(--steel);"></div>
+      <div class="eyebrow">Enquire</div>
+      <div class="rule" style="background: var(--steel);"></div>
+    </div>
+    <h2>Let's talk<br><em>about your day.</em></h2>
+    <p>Tell me your date and venue, and I'll get back to you within a couple of days with availability and next steps.</p>
+    <div class="actions">
+      <a href="mailto:hello@theasterarchives.com" class="btn-solid">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wordmark" style="font-size:22px;">The Aster Archives</div>
+  <div>Adelaide, South Australia · ABN 72 908 553 199</div>
+</footer>
+
+</body>
+</html>
